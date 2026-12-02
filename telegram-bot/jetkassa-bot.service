@@ -1,0 +1,16 @@
+[Unit]
+Description=Jetkassa Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/jetkassa-bot/telegram-bot
+EnvironmentFile=/opt/jetkassa-bot/telegram-bot/.env
+ExecStart=/opt/jetkassa-bot/telegram-bot/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
